@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusTrack — Your Campus. Your Attendance. Your Control.</title>
+  <meta name="description" content="CampusTrack is a clean, minimal Android application to track campus visits and manage subject-wise attendance in one place. Developed by Amaad Hussain.">
+  <meta name="author" content="Amaad Hussain">
+  <meta name="theme-color" content="#167428">
+
+  <!-- Open Graph metadata for cleaner link previews -->
+  <meta property="og:title" content="CampusTrack — Your Campus. Your Attendance. Your Control.">
+  <meta property="og:description" content="A smarter way to track your campus visits and manage subject-wise attendance in one place.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/logo.png">
+
+  <!-- Favicon using the official CampusTrack logo -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+
+  <!-- Clean geometric sans-serif typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="CampusTrack Home">
+        <img class="brand-logo" src="assets/logo.png" alt="CampusTrack logo" width="38" height="38">
+        <span class="brand-name">Campus<span>Track</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm nav-cta" href="assets/campus-track.apk" download="campus-track.apk">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v1.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V17"/>
+          </svg>
+          Download APK
+        </a>
+      </nav>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-brand-pill">
+            <img src="assets/logo.png" alt="" width="24" height="24" aria-hidden="true">
+            <span>CampusTrack for Android</span>
+          </div>
+
+          <h1 id="hero-title">Your Campus. Your Attendance. Your Control.</h1>
+
+          <p class="hero-description">
+            A smarter way to track your campus visits and manage subject-wise attendance in one place.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="assets/campus-track.apk" download="campus-track.apk">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v1.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V17"/>
+              </svg>
+              Download for Android
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#features">
+              Explore Features
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m0 0-5-5m5 5-5 5"/>
+              </svg>
+            </a>
+          </div>
+
+          <ul class="hero-highlights" aria-label="App highlights">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 12.5 4.2 4.2L19 7"/>
+              </svg>
+              Direct APK download
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 12.5 4.2 4.2L19 7"/>
+              </svg>
+              Campus &amp; subject logs kept separate
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 12.5 4.2 4.2L19 7"/>
+              </svg>
+              Light &amp; Dark themes
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-phone-wrap">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="phone-frame phone-frame--hero">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <img
+                  src="assets/screenshots/home.png"
+                  alt="CampusTrack Home Screen displaying campus status, overall attendance summary, quick actions, and recent campus activity"
+                  width="1080"
+                  height="2400"
+                >
+              </div>
+              <div class="phone-home-bar" aria-hidden="true"></div>
+            </div>
+
+            <div class="floating-note floating-note--top" aria-hidden="true">
+              <span class="note-icon">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Geofence Ready</strong>
+                <span>Configurable radius</span>
+              </div>
+            </div>
+
+            <div class="floating-note floating-note--bottom" aria-hidden="true">
+              <span class="note-icon">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M4 19V5m0 14h16M8 15v-4m4 4V8m4 7v-3"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Subject Analytics</strong>
+                <span>Clear attendance trends</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Screenshots Section -->
+    <section class="section section-alt" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">App Showcase</span>
+          <h2 id="screenshots-title">Everything You Need, In One App</h2>
+          <p class="section-subtitle">
+            Explore real screenshots from CampusTrack. Click any screen to view it in full detail.
+          </p>
+        </div>
+
+        <div class="screenshots-grid">
+          <!-- 1. Home Screen -->
+          <article class="shot-card reveal">
+            <button
+              class="shot-trigger"
+              type="button"
+              data-lightbox-index="0"
+              aria-label="View Home Screen screenshot larger"
+            >
+              <div class="phone-frame phone-frame--grid">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <img
+                    src="assets/screenshots/home.png"
+                    alt="CampusTrack Home Screen showing campus status, overall attendance card, quick actions, and recent activity"
+                    width="1080"
+                    height="2400"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="phone-home-bar" aria-hidden="true"></div>
+              </div>
+              <span class="shot-zoom-hint" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>
+                </svg>
+              </span>
+            </button>
+            <div class="shot-meta">
+              <h3>Home Screen</h3>
+              <p>Your daily snapshot for campus status, attendance overview, and quick actions.</p>
+            </div>
+          </article>
+
+          <!-- 2. Subjects Screen -->
+          <article class="shot-card reveal">
+            <button
+              class="shot-trigger"
+              type="button"
+              data-lightbox-index="1"
+              aria-label="View Subjects Screen screenshot larger"
+            >
+              <div class="phone-frame phone-frame--grid">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <img
+                    src="assets/screenshots/subjects.png"
+                    alt="CampusTrack Subjects Screen displaying today's timetable reference and Add Subject action"
+                    width="1080"
+                    height="2400"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="phone-home-bar" aria-hidden="true"></div>
+              </div>
+              <span class="shot-zoom-hint" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>
+                </svg>
+              </span>
+            </button>
+            <div class="shot-meta">
+              <h3>Subjects Screen</h3>
+              <p>Organize subjects and keep manually verified subject attendance logs.</p>
+            </div>
+          </article>
+
+          <!-- 3. Analytics Screen -->
+          <article class="shot-card reveal">
+            <button
+              class="shot-trigger"
+              type="button"
+              data-lightbox-index="2"
+              aria-label="View Analytics Screen screenshot larger"
+            >
+              <div class="phone-frame phone-frame--grid">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <img
+                    src="assets/screenshots/analytics.png"
+                    alt="CampusTrack Analytics Screen showing attendance target, subject highlights, campus visits, and monthly trend section"
+                    width="1080"
+                    height="2400"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="phone-home-bar" aria-hidden="true"></div>
+              </div>
+              <span class="shot-zoom-hint" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>
+                </svg>
+              </span>
+            </button>
+            <div class="shot-meta">
+              <h3>Analytics Screen</h3>
+              <p>See attendance percentages, campus visits, and monthly trends at a glance.</p>
+            </div>
+          </article>
+
+          <!-- 4. Settings Screen -->
+          <article class="shot-card reveal">
+            <button
+              class="shot-trigger"
+              type="button"
+              data-lightbox-index="3"
+              aria-label="View Settings Screen screenshot larger"
+            >
+              <div class="phone-frame phone-frame--grid">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <img
+                    src="assets/screenshots/settings.png"
+                    alt="CampusTrack Settings Screen showing student profile card, theme appearance selector, campus tracking, and alert toggles"
+                    width="1080"
+                    height="2400"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="phone-home-bar" aria-hidden="true"></div>
+              </div>
+              <span class="shot-zoom-hint" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>
+                </svg>
+              </span>
+            </button>
+            <div class="shot-meta">
+              <h3>Settings Screen</h3>
+              <p>Edit your profile, pick Light or Dark mode, and manage alert preferences.</p>
+            </div>
+          </article>
+
+          <!-- 5. Student Profile Setup -->
+          <article class="shot-card reveal">
+            <button
+              class="shot-trigger"
+              type="button"
+              data-lightbox-index="4"
+              aria-label="View Student Profile Setup screenshot larger"
+            >
+              <div class="phone-frame phone-frame--grid">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <img
+                    src="assets/screenshots/profile.png"
+                    alt="CampusTrack Student Profile Setup screen with fields for full name, college, course, semester, roll number, and email"
+                    width="1080"
+                    height="2400"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="phone-home-bar" aria-hidden="true"></div>
+              </div>
+              <span class="shot-zoom-hint" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>
+                </svg>
+              </span>
+            </button>
+            <div class="shot-meta">
+              <h3>Student Profile Setup</h3>
+              <p>Quickly save your name, college, course, semester, and optional student details.</p>
+            </div>
+          </article>
+
+          <!-- 6. Campus Setup -->
+          <article class="shot-card reveal">
+            <button
+              class="shot-trigger"
+              type="button"
+              data-lightbox-index="5"
+              aria-label="View Campus Setup screenshot larger"
+            >
+              <div class="phone-frame phone-frame--grid">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <img
+                    src="assets/screenshots/campus-setup.png"
+                    alt="CampusTrack Campus Setup screen with campus tracking toggle, coordinates fields, current location button, and geofence radius slider"
+                    width="1080"
+                    height="2400"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="phone-home-bar" aria-hidden="true"></div>
+              </div>
+              <span class="shot-zoom-hint" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>
+                </svg>
+              </span>
+            </button>
+            <div class="shot-meta">
+              <h3>Campus Setup</h3>
+              <p>Set your campus coordinates and adjust the geofence radius to fit your campus.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Features</span>
+          <h2 id="features-title">Built for Clear, Reliable Tracking</h2>
+          <p class="section-subtitle">
+            Simple, focused tools to organize your academic attendance without clutter or guesswork.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+                <path d="M9 8h6M9 12h4"/>
+              </svg>
+            </div>
+            <h3>Subject-wise Attendance</h3>
+            <p>Manage attendance separately for every subject so your course records stay neat and accurate.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+            </div>
+            <h3>Campus Location Tracking</h3>
+            <p>Configure your campus location and geofence radius to keep track of campus visits.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M4 20V4m0 16h16"/>
+                <path d="M8 16v-5m4 5V8m4 8v-3"/>
+              </svg>
+            </div>
+            <h3>Attendance Analytics</h3>
+            <p>Understand attendance percentages and monthly trends across your tracked subjects.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5m4-1v5l3 2"/>
+              </svg>
+            </div>
+            <h3>Attendance History</h3>
+            <p>Review your previously recorded attendance sessions whenever you need to check past days.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20a8 8 0 0 1 16 0"/>
+              </svg>
+            </div>
+            <h3>Student Profile</h3>
+            <p>Save and edit your personal academic information, including college, course, and semester.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+            </div>
+            <h3>Light and Dark Mode</h3>
+            <p>Choose an appearance that suits your preference, or follow your Android system theme.</p>
+          </article>
+        </div>
+
+        <!-- Important distinction callout -->
+        <aside class="clarity-banner reveal" role="note" aria-label="Important note about campus location tracking">
+          <div class="clarity-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 11v5m0-8h.01"/>
+            </svg>
+          </div>
+          <p>
+            <strong>Good to know:</strong> Campus presence tracking and subject attendance records are
+            <strong>separate features</strong>. Your campus location geofence estimates campus visits and
+            does <em>not</em> automatically mark subject attendance.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section section-alt" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Simple Setup</span>
+          <h2 id="how-title">How It Works</h2>
+          <p class="section-subtitle">
+            Get started in three straightforward steps on your Android phone.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card reveal">
+            <div class="step-number" aria-hidden="true">1</div>
+            <h3>Download CampusTrack</h3>
+            <p>Tap the download button to get the official Android APK file directly on your device.</p>
+          </li>
+
+          <li class="step-card reveal">
+            <div class="step-number" aria-hidden="true">2</div>
+            <h3>Set up your student profile and configure your campus</h3>
+            <p>Enter your basic academic details and optionally set your campus coordinates and geofence radius.</p>
+          </li>
+
+          <li class="step-card reveal">
+            <div class="step-number" aria-hidden="true">3</div>
+            <h3>Manage your attendance and monitor your progress</h3>
+            <p>Add your subjects, record attendance, review history, and check your percentages and monthly trends.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="container">
+        <div class="download-card reveal">
+          <div class="download-copy">
+            <span class="platform-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6" y="3" width="12" height="18" rx="2.5"/>
+                <path d="M11 17.5h2"/>
+              </svg>
+              Android Application
+            </span>
+
+            <h2 id="download-title">Take Control of Your Attendance</h2>
+            <p class="download-description">
+              Download CampusTrack and make attendance tracking simpler.
+            </p>
+
+            <div class="download-actions">
+              <a class="btn btn-light btn-lg" href="assets/campus-track.apk" download="campus-track.apk">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v1.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V17"/>
+                </svg>
+                Download APK
+              </a>
+              <a class="btn btn-outline-light btn-lg" href="#install-faq">
+                Installation Instructions
+              </a>
+            </div>
+          </div>
+
+          <div class="download-meta" aria-label="APK details">
+            <!-- Editable placeholders: update with actual APK version and file size before publishing -->
+            <div class="meta-item">
+              <span class="meta-label">Version</span>
+              <span class="meta-value">v1.0.1</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">APK File Size</span>
+              <span class="meta-value">3.75MB</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Platform</span>
+              <span class="meta-value">Android (APK)</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Quick Steps</span>
+              <span class="meta-value">Download → Allow source → Install → Open</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Installation Instructions Section -->
+    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Help &amp; Answers</span>
+          <h2 id="faq-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">
+            Everything you should know about installing and using CampusTrack.
+          </p>
+        </div>
+
+        <div class="accordion reveal" id="faq-accordion">
+          <!-- Installation Instructions (Featured Expandable Item) -->
+          <div class="accordion-item accordion-item--featured" id="install-faq">
+            <h3>
+              <button
+                class="accordion-trigger"
+                type="button"
+                aria-expanded="true"
+                aria-controls="faq-panel-install"
+                id="faq-btn-install"
+              >
+                <span>How do I install CampusTrack?</span>
+                <svg class="accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </h3>
+            <div
+              class="accordion-panel is-open"
+              id="faq-panel-install"
+              role="region"
+              aria-labelledby="faq-btn-install"
+            >
+              <div class="accordion-content">
+                <ol class="install-steps">
+                  <li>Download the APK file.</li>
+                  <li>Open the downloaded APK on your Android phone.</li>
+                  <li>If Android asks, allow installation from this source.</li>
+                  <li>Tap Install.</li>
+                  <li>Open CampusTrack.</li>
+                </ol>
+                <div class="security-note">
+                  <strong>Android security notice:</strong> Because this APK is downloaded outside Google Play,
+                  Android may display a security warning before installation. This is standard behavior for
+                  sideloaded Android apps—only continue if you downloaded the file directly from the official
+                  CampusTrack page.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3>
+              <button
+                class="accordion-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-free"
+                id="faq-btn-free"
+              >
+                <span>Is CampusTrack free?</span>
+                <svg class="accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </h3>
+            <div
+              class="accordion-panel"
+              id="faq-panel-free"
+              role="region"
+              aria-labelledby="faq-btn-free"
+            >
+              <div class="accordion-content">
+                <p>
+                  CampusTrack is available directly as an APK download from this page.
+                  <em>[Confirm pricing or free-to-use details here if needed.]</em>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3>
+              <button
+                class="accordion-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-android"
+                id="faq-btn-android"
+              >
+                <span>Is CampusTrack available for Android?</span>
+                <svg class="accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </h3>
+            <div
+              class="accordion-panel"
+              id="faq-panel-android"
+              role="region"
+              aria-labelledby="faq-btn-android"
+            >
+              <div class="accordion-content">
+                <p>
+                  Yes. CampusTrack is built as an Android application and can be downloaded using the
+                  APK link on this page. <em>[Add minimum supported Android version here once confirmed.]</em>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3>
+              <button
+                class="accordion-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-tracking"
+                id="faq-btn-tracking"
+              >
+                <span>How does campus tracking work?</span>
+                <svg class="accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </h3>
+            <div
+              class="accordion-panel"
+              id="faq-panel-tracking"
+              role="region"
+              aria-labelledby="faq-btn-tracking"
+            >
+              <div class="accordion-content">
+                <p>
+                  In Campus Setup, you can enter your campus coordinates (or use your current location)
+                  and pick a geofence radius. Campus tracking uses geofencing to estimate campus visits
+                  and is kept separate from subject-wise attendance—it does not automatically mark
+                  attendance for individual subjects.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3>
+              <button
+                class="accordion-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-edit"
+                id="faq-btn-edit"
+              >
+                <span>Can I manually edit attendance?</span>
+                <svg class="accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </h3>
+            <div
+              class="accordion-panel"
+              id="faq-panel-edit"
+              role="region"
+              aria-labelledby="faq-btn-edit"
+            >
+              <div class="accordion-content">
+                <p>
+                  Subject attendance is managed manually inside the app.
+                  <em>[Confirm exact editing/correction rules for past records here if needed.]</em>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3>
+              <button
+                class="accordion-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-internet"
+                id="faq-btn-internet"
+              >
+                <span>Does CampusTrack require an internet connection?</span>
+                <svg class="accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </h3>
+            <div
+              class="accordion-panel"
+              id="faq-panel-internet"
+              role="region"
+              aria-labelledby="faq-btn-internet"
+            >
+              <div class="accordion-content">
+                <p>
+                  Your campus sessions and attendance totals are stored locally on your device.
+                  <em>[Confirm whether any optional feature requires internet access here.]</em>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3>
+              <button
+                class="accordion-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-apk"
+                id="faq-btn-apk"
+              >
+                <span>How do I install the APK?</span>
+                <svg class="accordion-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </h3>
+            <div
+              class="accordion-panel"
+              id="faq-panel-apk"
+              role="region"
+              aria-labelledby="faq-btn-apk"
+            >
+              <div class="accordion-content">
+                <p>
+                  Download <code>campus-track.apk</code> using the button above, tap the downloaded file
+                  in your notifications or Files app, grant permission to install from that source if
+                  prompted, tap <strong>Install</strong>, and then open CampusTrack. Android may show a
+                  standard warning for APKs downloaded outside Google Play.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <img class="brand-logo" src="assets/logo.png" alt="CampusTrack logo" width="38" height="38">
+          <span class="brand-name">Campus<span>Track</span></span>
+        </a>
+        <p class="footer-tagline">
+          Track campus visits and manage subject-wise attendance in one clean Android app.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="footer-cta">
+        <a class="btn btn-primary" href="assets/campus-track.apk" download="campus-track.apk">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v1.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V17"/>
+          </svg>
+          Download APK
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>Developed by <strong>Amaad Hussain</strong></p>
+      <p>&copy; <span id="current-year">2026</span> CampusTrack. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    aria-describedby="lightbox-desc"
+    hidden
+  >
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <button
+        class="lightbox-close"
+        id="lightbox-close"
+        type="button"
+        aria-label="Close screenshot preview"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"/>
+        </svg>
+      </button>
+
+      <button
+        class="lightbox-nav lightbox-prev"
+        id="lightbox-prev"
+        type="button"
+        aria-label="Previous screenshot"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m15 6-6 6 6 6"/>
+        </svg>
+      </button>
+
+      <figure class="lightbox-figure">
+        <div class="lightbox-image-wrap">
+          <img id="lightbox-img" src="assets/screenshots/home.png" alt="CampusTrack screenshot preview">
+        </div>
+        <figcaption class="lightbox-caption">
+          <span class="lightbox-counter" id="lightbox-counter">1 / 6</span>
+          <h3 id="lightbox-title">Home Screen</h3>
+          <p id="lightbox-desc"></p>
+        </figcaption>
+      </figure>
+
+      <button
+        class="lightbox-nav lightbox-next"
+        id="lightbox-next"
+        type="button"
+        aria-label="Next screenshot"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 6 6 6-6 6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
