@@ -1,0 +1,7 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0",
+  "apkUrl": "https://campustrack-new.vercel.app/assets/campus-track.apk",
+  "sha256": "E1224B9E28B0089AFBE41B31F60755AC643C682AA26C9A3972F66E0177BE7866",
+  "releaseNotes": "Initial CampusTrack release."
+}
